@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kushlav Technologies | Coming Soon — kushlav.tech</title>
+  <meta name="description" content="Kushlav Technologies — Intelligent WhatsApp & Web Systems. Built in Vadodara, Gujarat, India. Coming Soon." />
+  <meta property="og:title" content="Kushlav Technologies | Coming Soon" />
+  <meta property="og:description" content="Intelligent WhatsApp & Web Systems • Vadodara, Gujarat, India." />
+  <meta property="og:url" content="https://kushlav.tech" />
+  <meta property="og:type" content="website" />
+
+  <!-- Inline SVG Favicon matching the Kushlav K+L Spark Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%230B1914'/%3E%3Cpath d='M33 25 C28 25 25 28 25 33 L25 56 C25 59 27 61 29 63 L34 58 C33 57 33 56 33 55 L33 34 C33 33 34 32 35 32 L42 32 C43 32 44 33 44 34 L44 52 L28 68 C25 71 25 74 25 78 L25 87 C25 92 28 95 33 95 L44 95 C49 95 52 92 52 87 L52 75 L64 87 C68 91 72 95 79 95 L89 95 C94 95 97 92 97 87 L97 79 C97 74 94 71 89 71 L76 71 L63 58 L83 38 C87 34 87 29 83 25 L77 19 C73 15 68 15 64 19 L52 31 L52 33 C52 28 49 25 44 25 Z M69 27 C70 26 71 26 72 27 L76 31 C77 32 77 33 76 34 L52 58 L71 77 C72 78 73 79 75 79 L87 79 C88 79 89 80 89 81 L89 86 C89 87 88 87 87 87 L79 87 C75 87 73 85 70 82 L50 62 C48 60 45 62 45 65 L45 86 C45 87 44 87 43 87 L35 87 C34 87 33 87 33 86 L33 77 C33 75 34 74 35 72 L69 27 Z' fill='%23F8FAFC'/%3E%3Cpath d='M96 14 C97 19 100 22 105 23 C100 24 97 27 96 32 C95 27 92 24 87 23 C92 22 95 19 96 14 Z' fill='%2310B981'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --kushlav-slate-950: #0B1914;
+      --kushlav-emerald-600: #16A34A;
+      --kushlav-emerald-500: #10B981;
+      --kushlav-amber-600: #D97706;
+      --kushlav-bg-light: #F8FAFC;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--kushlav-slate-950);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #F8FAFC;
+    }
+
+    .font-heading {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Full-Viewport Interactive Three.js Canvas */
+    #three-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Soft Vignette & Radial Depth Overlay for Crisp Foreground Contrast */
+    .canvas-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.08) 0%, rgba(11, 25, 20, 0.45) 48%, rgba(7, 17, 13, 0.9) 100%);
+    }
+
+    /* Smooth Entrance Fade for Center Content */
+    @keyframes fadeUpIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-1 {
+      animation: fadeUpIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .fade-in-2 {
+      animation: fadeUpIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+    }
+
+    .fade-in-3 {
+      animation: fadeUpIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+    }
+
+    /* Gentle emerald spark breathing */
+    @keyframes sparkBreath {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.92;
+      }
+      50% {
+        transform: scale(1.14);
+        opacity: 1;
+      }
+    }
+
+    .spark-breath {
+      transform-origin: 96px 23px;
+      animation: sparkBreath 3.2s ease-in-out infinite;
+    }
+
+    /* Custom subtle scrollbar inside Privacy Modal */
+    .modal-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="relative select-none">
+
+  <!-- Full-Viewport Interactive Three.js Canvas -->
+  <canvas id="three-bg" aria-hidden="true"></canvas>
+
+  <!-- Subtle Depth Vignette -->
+  <div class="canvas-vignette" aria-hidden="true"></div>
+
+  <!-- Centered Minimalist Foreground Content -->
+  <main class="relative z-10 flex flex-col items-center justify-center w-full h-full px-6 text-center">
+    <div class="flex flex-col items-center max-w-xl mx-auto">
+
+      <!-- 1. Kushlav Technologies Interlocking K+L Spark Logo Lockup -->
+      <div class="fade-in-1 flex flex-col items-center mb-8">
+        <div class="flex items-center gap-3.5 sm:gap-4">
+          <svg class="w-12 h-12 sm:w-14 sm:h-14 drop-shadow-[0_0_24px_rgba(16,185,129,0.28)]"
+               viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kushlav Technologies Icon">
+            <path d="M33 25 C28 25 25 28 25 33 L25 56 C25 59 27 61 29 63 L34 58 C33 57 33 56 33 55 L33 34 C33 33 34 32 35 32 L42 32 C43 32 44 33 44 34 L44 52 L28 68 C25 71 25 74 25 78 L25 87 C25 92 28 95 33 95 L44 95 C49 95 52 92 52 87 L52 75 L64 87 C68 91 72 95 79 95 L89 95 C94 95 97 92 97 87 L97 79 C97 74 94 71 89 71 L76 71 L63 58 L83 38 C87 34 87 29 83 25 L77 19 C73 15 68 15 64 19 L52 31 L52 33 C52 28 49 25 44 25 Z M69 27 C70 26 71 26 72 27 L76 31 C77 32 77 33 76 34 L52 58 L71 77 C72 78 73 79 75 79 L87 79 C88 79 89 80 89 81 L89 86 C89 87 88 87 87 87 L79 87 C75 87 73 85 70 82 L50 62 C48 60 45 62 45 65 L45 86 C45 87 44 87 43 87 L35 87 C34 87 33 87 33 86 L33 77 C33 75 34 74 35 72 L69 27 Z"
+                  fill="#F8FAFC" />
+            <path class="spark-breath"
+                  d="M96 14 C97 19 100 22 105 23 C100 24 97 27 96 32 C95 27 92 24 87 23 C92 22 95 19 96 14 Z"
+                  fill="#10B981" />
+          </svg>
+
+          <div class="text-left">
+            <div class="font-heading text-2xl sm:text-3xl font-bold tracking-tight leading-none">
+              <span class="text-[#F8FAFC]">kushlav</span><span class="text-[#10B981]">.tech</span>
+            </div>
+            <div class="mt-1.5 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.34em] uppercase text-[#F8FAFC]/65">
+              TECHNOLOGIES
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Bold Centered COMING SOON Typography -->
+      <div class="fade-in-2 mb-7">
+        <h1 class="font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-[0.16em] uppercase text-[#F8FAFC] leading-none">
+          COMING SOON
+        </h1>
+        <div class="mt-4 mx-auto w-20 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#10B981] to-transparent"></div>
+      </div>
+
+      <!-- 3. Clean Minimal Email Display & Copyable Contact Pill -->
+      <div class="fade-in-3 flex flex-wrap items-center justify-center gap-2.5">
+        <!-- REPLACE_EMAIL_HERE -->
+        <a id="contact-email-link"
+           href="mailto:support@kushlav.tech"
+           class="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#10B981]/30 bg-[#0B1914]/75 backdrop-blur-md hover:bg-[#10B981]/15 hover:border-[#10B981]/60 text-xs sm:text-sm text-[#F8FAFC]/90 transition-all duration-300">
+          <svg class="w-4 h-4 text-[#10B981] transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span id="contact-email-text" class="font-mono-tech tracking-wide">support@kushlav.tech</span>
+        </a>
+
+        <button id="copy-email-btn" type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full border border-[#10B981]/25 bg-[#0B1914]/65 backdrop-blur-md hover:border-[#10B981]/50 text-xs font-mono-tech text-slate-300 hover:text-white transition-all cursor-pointer"
+                title="Copy email address">
+          <span id="copy-label">Copy</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Minimalist Meta Business Verification Compliant Footer -->
+  <footer class="fixed bottom-0 left-0 right-0 z-20 px-4 sm:px-8 py-3.5 sm:py-4 border-t border-white/10 bg-[#0B1914]/65 backdrop-blur-md text-[#F8FAFC]/70">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-center sm:text-left">
+      <p class="leading-relaxed">
+        <strong class="font-medium text-[#F8FAFC]/90">Kushlav Technologies</strong> &bull; Vadodara, Gujarat, India
+      </p>
+
+      <div class="flex items-center gap-4 shrink-0">
+        <button id="open-privacy-btn" type="button"
+                class="underline decoration-white/30 hover:text-[#10B981] transition-colors cursor-pointer">
+          Privacy Policy
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Privacy Policy Modal (Self-contained for Meta Business Verification) -->
+  <div id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl border border-white/15 bg-[#0B1914] text-slate-200 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <div>
+          <span class="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-[#10B981]">Legal &amp; Compliance</span>
+          <h2 id="privacy-modal-title" class="font-heading text-lg sm:text-xl font-bold text-white mt-0.5">
+            Privacy Policy — Kushlav Technologies
+          </h2>
+        </div>
+        <button id="close-privacy-btn" type="button" aria-label="Close Privacy Policy"
+                class="p-2 rounded-xl border border-white/10 text-slate-400 hover:text-white hover:border-white/25 transition-colors cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-scroll overflow-y-auto px-6 py-5 space-y-4 text-xs sm:text-sm leading-relaxed text-slate-300 select-text">
+        <p class="text-slate-400 text-xs">
+          <strong>Effective Date:</strong> December 2026 &bull; <strong>Entity:</strong> Kushlav Technologies (Sole Proprietorship), Vadodara, Gujarat, India.
+        </p>
+
+        <section class="space-y-1.5">
+          <h3 class="font-heading font-semibold text-white text-sm">1. Overview</h3>
+          <p>
+            Kushlav Technologies (<code class="text-[#10B981]">https://kushlav.tech</code>) builds automated WhatsApp Cloud API workflows, appointment assistants, and web software solutions for businesses. We respect user privacy and handle business and end-user communication data responsibly.
+          </p>
+        </section>
+
+        <section class="space-y-1.5">
+          <h3 class="font-heading font-semibold text-white text-sm">2. Information We Process</h3>
+          <p>
+            When businesses or customers interact with our website, contact email (<code class="text-[#10B981]">support@kushlav.tech</code>), or WhatsApp messaging workflows operated on behalf of client businesses, we may process contact details (such as name, phone number, email address, and inquiry/appointment preferences) strictly to fulfill requested communication or service automation.
+          </p>
+        </section>
+
+        <section class="space-y-1.5">
+          <h3 class="font-heading font-semibold text-white text-sm">3. How Information Is Used</h3>
+          <p>
+            Collected data is used solely to respond to business inquiries, deliver automated WhatsApp replies/bookings requested by the user, maintain service reliability, and comply with applicable Indian laws and Meta Platform Terms. We do not sell personal data to third parties.
+          </p>
+        </section>
+
+        <section class="space-y-1.5">
+          <h3 class="font-heading font-semibold text-white text-sm">4. Data Retention &amp; Deletion Requests</h3>
+          <p>
+            We retain inquiry and messaging metadata only as long as necessary to provide active services or meet legal obligations. Users may request access to, correction of, or deletion of their contact data at any time by emailing <a href="mailto:support@kushlav.tech" class="text-[#10B981] underline">support@kushlav.tech</a>.
+          </p>
+        </section>
+
+        <section class="space-y-1.5">
+          <h3 class="font-heading font-semibold text-white text-sm">5. Contact Us</h3>
+          <p>
+            <strong>Kushlav Technologies</strong><br />
+            Vadodara, Gujarat, India<br />
+            Email: <a href="mailto:support@kushlav.tech" class="text-[#10B981] underline">support@kushlav.tech</a>
+          </p>
+        </section>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-white/10 flex items-center justify-between bg-white/[0.02]">
+        <span class="text-[11px] text-slate-400">kushlav.tech &bull; Vadodara, Gujarat</span>
+        <button id="done-privacy-btn" type="button"
+                class="px-4 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#10B981] text-white text-xs font-medium transition-colors cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js 3D Emerald & Slate Neural Mesh + Particle Wave Script -->
+  <script>
+    (function () {
+      /**
+       * Initialize Three.js futuristic 3D emerald-and-slate particle wave & torus-knot neural constellation
+       * with graceful fallback if WebGL is unavailable.
+       */
+      function initThreeBackground() {
+        const canvas = document.getElementById('three-bg');
+        if (!canvas || typeof THREE === 'undefined') return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: true,
+            alpha: true,
+            powerPreference: 'high-performance'
+          });
+        } catch (err) {
+          // Graceful fallback: CSS background (#0B1914) remains crisp if WebGL is disabled
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0b1914, 0.032);
+
+        const camera = new THREE.PerspectiveCamera(
+          55,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          120
+        );
+        camera.position.set(0, 2.2, 22);
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x0b1914, 1);
+
+        // Soft glowing circular sprite texture generated on an offscreen canvas
+        function createGlowSpriteTexture() {
+          const size = 64;
+          const offscreen = document.createElement('canvas');
+          offscreen.width = size;
+          offscreen.height = size;
+          const ctx = offscreen.getContext('2d');
+          const half = size / 2;
+          const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
+          grad.addColorStop(0.0, 'rgba(255, 255, 255, 1)');
+  <!-- Three.js 3D Emerald & Slate Particle Wave + Ambient Dust Script -->
+  <script>
+    (function () {
+      /**
+       * Initialize Three.js futuristic 3D emerald-and-slate particle wave & ambient dust field
+       * with graceful fallback if WebGL is unavailable.
+       */
+      function initThreeBackground() {
+        const canvas = document.getElementById('three-bg');
+        if (!canvas || typeof THREE === 'undefined') return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: true,
+            alpha: true,
+            powerPreference: 'high-performance'
+          });
+        } catch (err) {
+          // Graceful fallback: CSS background (#0B1914) remains crisp if WebGL is disabled
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0b1914, 0.03);
+
+        const camera = new THREE.PerspectiveCamera(
+          55,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          120
+        );
+        camera.position.set(0, 2.2, 22);
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x0b1914, 1);
+
+        // Soft glowing circular sprite texture generated on an offscreen canvas
+        function createGlowSpriteTexture() {
+          const size = 64;
+          const offscreen = document.createElement('canvas');
+          offscreen.width = size;
+          offscreen.height = size;
+          const ctx = offscreen.getContext('2d');
+          const half = size / 2;
+          const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
+          grad.addColorStop(0.0, 'rgba(255, 255, 255, 1)');
+          grad.addColorStop(0.28, 'rgba(255, 255, 255, 0.85)');
+          grad.addColorStop(0.65, 'rgba(255, 255, 255, 0.22)');
+          grad.addColorStop(1.0, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+          return new THREE.CanvasTexture(offscreen);
+        }
+
+        const glowTexture = createGlowSpriteTexture();
+
+        // Master interactive group for subtle mouse/touch parallax
+        const worldGroup = new THREE.Group();
+        scene.add(worldGroup);
+
+        // Brand palette colors for the 3D particle wave & ambient dust
+        const emeraldBright = new THREE.Color(0x10b981);
+        const emeraldDeep = new THREE.Color(0x16a34a);
+        const emeraldDarkSlate = new THREE.Color(0x065f46);
+        const marigoldAccent = new THREE.Color(0xd97706);
+
+        // 1. Undulating 3D Emerald & Slate Particle Wave Field
+        const cols = 72;
+        const rows = 48;
+        const spacing = 0.82;
+        const waveCount = cols * rows;
+
+        const wavePositions = new Float32Array(waveCount * 3);
+        const waveColors = new Float32Array(waveCount * 3);
+        const waveBaseCoords = new Float32Array(waveCount * 2);
+
+        let idx = 0;
+        for (let ix = 0; ix < cols; ix++) {
+          for (let iz = 0; iz < rows; iz++) {
+            const x = (ix - cols / 2) * spacing;
+            const z = (iz - rows / 2) * spacing - 3;
+            wavePositions[idx * 3] = x;
+            wavePositions[idx * 3 + 1] = -5.6;
+            wavePositions[idx * 3 + 2] = z;
+
+            waveBaseCoords[idx * 2] = x;
+            waveBaseCoords[idx * 2 + 1] = z;
+
+            const isMarigold = (ix * 7 + iz * 13) % 53 === 0;
+            let c;
+            if (isMarigold) {
+              c = marigoldAccent;
+            } else if ((ix + iz) % 3 === 0) {
+              c = emeraldBright;
+            } else if ((ix + iz) % 3 === 1) {
+              c = emeraldDeep;
+            } else {
+              c = emeraldDarkSlate;
+            }
+
+            waveColors[idx * 3] = c.r;
+            waveColors[idx * 3 + 1] = c.g;
+            waveColors[idx * 3 + 2] = c.b;
+            idx++;
+          }
+        }
+
+        const waveGeom = new THREE.BufferGeometry();
+        waveGeom.setAttribute('position', new THREE.BufferAttribute(wavePositions, 3));
+        waveGeom.setAttribute('color', new THREE.BufferAttribute(waveColors, 3));
+
+        const waveMat = new THREE.PointsMaterial({
+          size: 0.23,
+          map: glowTexture,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.8,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+        const particleWave = new THREE.Points(waveGeom, waveMat);
+        worldGroup.add(particleWave);
+
+        // 2. Ambient Floating Micro-Dust Particles in 3D Space
+        const dustCount = 190;
+        const dustPositions = new Float32Array(dustCount * 3);
+        const dustColors = new Float32Array(dustCount * 3);
+
+        for (let i = 0; i < dustCount; i++) {
+          dustPositions[i * 3] = (Math.random() - 0.5) * 44;
+          dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 26;
+          dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 28;
+
+          const c = i % 13 === 0 ? marigoldAccent : (i % 2 === 0 ? emeraldBright : emeraldDarkSlate);
+          dustColors[i * 3] = c.r;
+          dustColors[i * 3 + 1] = c.g;
+          dustColors[i * 3 + 2] = c.b;
+        }
+
+        const dustGeom = new THREE.BufferGeometry();
+        dustGeom.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+        dustGeom.setAttribute('color', new THREE.BufferAttribute(dustColors, 3));
+
+        const dustMat = new THREE.PointsMaterial({
+          size: 0.25,
+          map: glowTexture,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.52,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+        const ambientDust = new THREE.Points(dustGeom, dustMat);
+        worldGroup.add(ambientDust);
+
+        // Pointer (Mouse & Touch) Interactive Target Tracking
+        const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+
+        function updatePointerFromClient(clientX, clientY) {
+          pointer.targetX = (clientX / window.innerWidth) * 2 - 1;
+          pointer.targetY = -(clientY / window.innerHeight) * 2 + 1;
+        }
+
+        window.addEventListener('mousemove', (e) => {
+          updatePointerFromClient(e.clientX, e.clientY);
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length > 0) {
+            updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+
+        window.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length > 0) {
+            updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+
+        // Responsive Resize Handler
+        function handleResize() {
+          const width = window.innerWidth;
+          const height = window.innerHeight;
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+          renderer.setSize(width, height);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        }
+
+        window.addEventListener('resize', handleResize);
+
+        // Smooth 60fps Animation Loop
+        const clock = new THREE.Clock();
+
+        function animate() {
+          requestAnimationFrame(animate);
+
+          const elapsed = clock.getElapsedTime();
+
+          // Smoothly damp pointer interpolation
+          pointer.x += (pointer.targetX - pointer.x) * 0.045;
+          pointer.y += (pointer.targetY - pointer.y) * 0.045;
+
+          // Undulate the 3D particle wave field smoothly
+          const posArr = waveGeom.attributes.position.array;
+          for (let i = 0; i < waveCount; i++) {
+            const bx = waveBaseCoords[i * 2];
+            const bz = waveBaseCoords[i * 2 + 1];
+            const waveY =
+              Math.sin(bx * 0.25 + elapsed * 1.1) * 0.9 +
+              Math.cos(bz * 0.27 + elapsed * 0.85) * 0.78;
+            posArr[i * 3 + 1] = -5.6 + waveY;
+          }
+          waveGeom.attributes.position.needsUpdate = true;
+
+          // Subtle drift on ambient micro-dust
+          ambientDust.rotation.y = elapsed * 0.022;
+          ambientDust.position.y = Math.sin(elapsed * 0.38) * 0.35;
+
+          // Subtle camera & world group parallax reaction
+          worldGroup.rotation.y = pointer.x * 0.14;
+          worldGroup.rotation.x = -pointer.y * 0.09;
+
+          renderer.render(scene, camera);
+        }
+
+        animate();
+      }
+
+      // Copy email helper (reads directly from #contact-email-text so editing HTML updates copy automatically)
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyLabel = document.getElementById('copy-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', () => {
+          const emailText = document.getElementById('contact-email-text').textContent.trim();
+          const tempInput = document.createElement('input');
+          tempInput.value = emailText;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            copyLabel.textContent = 'Copied!';
+            copyLabel.classList.add('text-[#10B981]');
+          } catch (err) {
+            copyLabel.textContent = emailText;
+          }
+          document.body.removeChild(tempInput);
+
+          setTimeout(() => {
+            copyLabel.textContent = 'Copy';
+            copyLabel.classList.remove('text-[#10B981]');
+          }, 2000);
+        });
+      }
+
+      // Privacy Policy Modal controls
+      const privacyModal = document.getElementById('privacy-modal');
+      const openPrivacyBtn = document.getElementById('open-privacy-btn');
+      const closePrivacyBtn = document.getElementById('close-privacy-btn');
+      const donePrivacyBtn = document.getElementById('done-privacy-btn');
+
+      function openPrivacy() {
+        privacyModal.classList.remove('hidden');
+        privacyModal.classList.add('flex');
+      }
+
+      function closePrivacy() {
+        privacyModal.classList.add('hidden');
+        privacyModal.classList.remove('flex');
+      }
+
+      openPrivacyBtn.addEventListener('click', openPrivacy);
+      closePrivacyBtn.addEventListener('click', closePrivacy);
+      donePrivacyBtn.addEventListener('click', closePrivacy);
+      privacyModal.addEventListener('click', (e) => {
+        if (e.target === privacyModal) closePrivacy();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !privacyModal.classList.contains('hidden')) {
+          closePrivacy();
+        }
+      });
+
+      // Start Three.js animation on window load
+      window.onload = function () {
+        initThreeBackground();
+      };
+    })();
+  </script>
+</body>
+</html>
